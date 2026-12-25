@@ -1,22 +1,16 @@
-import express from 'express';
-import 'express-async-errors';
-import routers from '@routers/index';
-import errorHandler from './app/errors/handler';
-import cors from 'cors';
-import '@database/connect';
-import { Env } from '@interfaces/IEnv';
+import 'reflect-metadata';
+import 'dotenv/config';
+import app from './app';
+import { connectDatabase } from '@database/connect';
 
-const { HOST, PORT } = process.env as Env;
+async function start() {
+    await connectDatabase();
+    const host = process.env.HOST || 'localhost';
+    const port = Number(process.env.PORT || 3333);
+    app.listen(port, () => console.log('api', `server ${host}:${port}`));
+}
 
-const app = express()
-
-app.use(cors({
-    exposedHeaders:['*']
-}));
-
-app.use(express.json());
-app.use(express.urlencoded({extended: true}));
-app.use('/api/v1', routers);
-app.use(errorHandler);
-
-app.listen(PORT, () => console.log('api', `server ${HOST}:${PORT}`));
+start().catch(error => {
+    console.error('Connection database error', error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+});

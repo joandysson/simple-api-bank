@@ -1,5 +1,8 @@
-import { createConnection } from "typeorm"
+import { AppDataSource } from './data-source';
 
-createConnection()
-    .then(() => console.log('Successfully connected with database'))
-    .catch((error) => console.log('Connection database error', error.message))
+export async function connectDatabase() {
+    if (!AppDataSource.isInitialized) {
+        await AppDataSource.initialize();
+    }
+    return AppDataSource;
+}

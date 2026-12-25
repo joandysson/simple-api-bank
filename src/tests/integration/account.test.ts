@@ -1,14 +1,19 @@
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert/strict';
 import request from 'supertest';
 import { Env } from '@interfaces/IEnv';
-import '@database/connect';
+import { connectDatabase } from '@database/connect';
+import { AppDataSource } from '@database/data-source';
 import Account, { TypeAccountRole } from '@models/Account';
 import People from '@models/People';
 
 require('dotenv').config()
 
 describe('account related tests', () => {
-    const { HOST, PORT } = process.env as Env;
-    const baseUrl = `${HOST}:${PORT}`;
+    before(async () => { await connectDatabase(); });
+    after(async () => { if (AppDataSource.isInitialized) await AppDataSource.destroy(); });
+    const { HOST, PORT } = process.env as unknown as Env;
+    const baseUrl = `http://${HOST || "localhost"}:${PORT || 3333}`;
     it('create savings account ', async () => {
         const response = await request(baseUrl).post('/api/v1/account/create')
             .send({
@@ -19,7 +24,7 @@ describe('account related tests', () => {
                 "balance": 10,
                 "typeAccount": "P"
             })
-        expect(response.status).toBe(201)
+        assert.equal(response.status, 201)
     })
 
     it('create current account ', async () => {
@@ -44,7 +49,7 @@ describe('account related tests', () => {
                 "balance": 10,
                 "typeAccount": "P"
             })
-        expect(response.status).toBe(201)
+        assert.equal(response.status, 201)
     })
 
     it('create invalid current account ', async () => {
@@ -56,7 +61,7 @@ describe('account related tests', () => {
                 "balance": 10,
                 "typeAccount": "D"
             })
-        expect(response.status).toBe(400)
+        assert.equal(response.status, 400)
     })
 
     it('deposit ', async () => {
@@ -65,7 +70,7 @@ describe('account related tests', () => {
                 "accountId": 1,
                 "value": 50
             })
-        expect(response.status).toBe(200)
+        assert.equal(response.status, 200)
     })
 
     it('Withdraw ', async () => {
@@ -74,12 +79,12 @@ describe('account related tests', () => {
                 "accountId": 1,
                 "value": 10
             })
-        expect(response.status).toBe(200)
+        assert.equal(response.status, 200)
     })
 
     it('Balance ', async () => {
         const response = await request(baseUrl).get('/api/v1/account/balance/1')
-        expect(response.status).toBe(200)
+        assert.equal(response.status, 200)
     })
 
     it('Block ', async () => {
@@ -87,7 +92,7 @@ describe('account related tests', () => {
             "accountId": 1
         })
 
-        expect(response.status).toBe(200)
+        assert.equal(response.status, 200)
     })
 
     it('Withdraw with block account', async () => {
@@ -96,7 +101,7 @@ describe('account related tests', () => {
                 "accountId": 1,
                 "value": 10
             })
-        expect(response.status).toBe(401)
+        assert.equal(response.status, 401)
     })
 
     it('ative ', async () => {
@@ -104,6 +109,6 @@ describe('account related tests', () => {
             "accountId": 1
         })
 
-        expect(response.status).toBe(200)
+        assert.equal(response.status, 200)
     })
 })

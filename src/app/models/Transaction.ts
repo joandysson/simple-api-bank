@@ -7,7 +7,8 @@ import {
     UpdateDateColumn,
     DeleteDateColumn,
     JoinColumn,
-    OneToMany
+    ManyToOne,
+    Relation
 } from "typeorm";
 import Account from "./Account";
 
@@ -33,7 +34,7 @@ export default class Transaction extends BaseEntity {
     public deletedAt: Date;
 
 
-    @OneToMany(type => Account, account => account.transaction)
-    @JoinColumn({name: 'id', referencedColumnName: 'id_acconut'})
-    public account: Account
+    @ManyToOne(type => Account, account => account.transaction)
+    @JoinColumn({name: 'account_id', referencedColumnName: 'id'})
+    public account: Relation<Account>
 }
