@@ -5,7 +5,7 @@ export interface Env {
     TYPEORM_USERNAME: string,
     TYPEORM_PASSWORD: string
     TYPEORM_DATABASE: string
-    TYPEORM_PORT: numbe
+    TYPEORM_PORT: number
     TYPEORM_SYNCHRONIZE: boolean
     TYPEORM_LOGGING: boolean
     TYPEORM_ENTITIES: string
@@ -23,5 +23,5 @@ export interface Env {
     STORAGE_TYPE: 'local',
     BUCKET_NAME: string,
     // Other
-    [key: string]: string | undefined
+    [key: string]: string | number | boolean | undefined
 }

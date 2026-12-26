@@ -7,6 +7,7 @@ import {
     UpdateDateColumn,
     DeleteDateColumn,
     OneToOne,
+    Relation,
 } from "typeorm";
 import Account from "./Account";
 
@@ -35,5 +36,5 @@ export default class People extends BaseEntity {
     public deletedAt: Date;
 
     @OneToOne(() => Account, account => account.people)
-    public account: Account
+    public account: Relation<Account>
 }

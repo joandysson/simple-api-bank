@@ -37,7 +37,7 @@ export async function validAccountId(resquest: Request, response: Response, next
 
 
 
-    await schema.validate({accountId: resquest.body.accountId || resquest.params.accountId}, {
+    await schema.validate({accountId: resquest.body?.accountId || resquest.params.accountId}, {
         abortEarly: false,
     });
 

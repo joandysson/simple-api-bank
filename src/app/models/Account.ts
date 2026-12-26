@@ -6,10 +6,10 @@ import {
     PrimaryGeneratedColumn,
     UpdateDateColumn,
     DeleteDateColumn,
-    Double,
     OneToOne,
     JoinColumn,
     OneToMany,
+    Relation,
 } from "typeorm";
 import People from "./People";
 import Transaction from "./Transaction";
@@ -53,10 +53,9 @@ export default class Account extends BaseEntity {
     public deletedAt: Date;
 
     @OneToOne(type => People, people => people.account)
-    @JoinColumn({name: 'id'})
-    public people: People
+    @JoinColumn({name: 'people_id', referencedColumnName: 'id'})
+    public people: Relation<People>
 
     @OneToMany(type => Transaction, transaction => transaction.account)
-    @JoinColumn({name: 'id', referencedColumnName: 'id_people'})
-    public transaction: Transaction
+    public transaction: Relation<Transaction[]>
 }

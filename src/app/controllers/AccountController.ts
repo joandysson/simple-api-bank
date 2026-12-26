@@ -3,7 +3,6 @@ import People from "@models/People";
 import Transaction from "@models/Transaction";
 import { renderStorePeople } from "@views/Account";
 import { Request, Response } from "express";
-import { } from "typeorm";
 
 class AccountController {
     async index() {
@@ -25,17 +24,18 @@ class AccountController {
                 dailySummaryLimit: request.body.typeAccount == 'C' ? 2 : 3,
                 activeFlag: true,
                 typeAccount: request.body.typeAccount,
+                dateBirthday: request.body.dateBirthday,
             })
 
             const saveAccount = await insertAccount.save();
 
             response.status(201).json(renderStorePeople(saveAccount, savePeople));
         } catch (error) {
-            response.status(500).json({ error: error.message })
+            response.status(500).json({ error: error instanceof Error ? error.message : String(error) })
         }
     }
     async deposit(request: Request, response: Response) {
-        const accountExists = await Account.findOne(request.body.accountId)
+        const accountExists = await Account.findOneBy({ id: Number(request.body.accountId) })
 
         if (!accountExists) return response.status(204).json('Conta não encontrada')
 
@@ -54,12 +54,12 @@ class AccountController {
 
             response.status(200).json({newBalance: accountExists.balance + parseFloat(request.body.value)})
         } catch (error) {
-            response.status(500).json(error.message)
+            response.status(500).json(error instanceof Error ? error.message : String(error))
         }
     }
 
     async withdraw(request: Request, response: Response) {
-        const accountExists = await Account.findOne(request.body.accountId)
+        const accountExists = await Account.findOneBy({ id: Number(request.body.accountId) })
 
         if (!accountExists) return response.status(204).json('Conta não encontrada')
 
@@ -84,12 +84,12 @@ class AccountController {
 
             response.status(200).json({newBalance: accountExists.balance - parseFloat(request.body.value)})
         } catch (error) {
-            response.status(500).json(error.message)
+            response.status(500).json(error instanceof Error ? error.message : String(error))
         }
     }
 
     async balance(request: Request, response: Response) {
-        const accountExists = await Account.findOne(request.params.accountId)
+        const accountExists = await Account.findOneBy({ id: Number(request.params.accountId) })
 
         if (!accountExists) return response.status(204).json('Conta não encontrada')
 
@@ -97,7 +97,7 @@ class AccountController {
     }
 
     async block(request: Request, response: Response) {
-        const accountExists = await Account.findOne(request.body.accountId)
+        const accountExists = await Account.findOneBy({ id: Number(request.body.accountId) })
 
         if (!accountExists) return response.status(204).json('Conta não encontrada')
         try {
@@ -107,11 +107,11 @@ class AccountController {
 
             response.sendStatus(200)
         } catch (error) {
-            response.status(500).json(error.message)
+            response.status(500).json(error instanceof Error ? error.message : String(error))
         }
     }
     async ative(request: Request, response: Response) {
-        const accountExists = await Account.findOne(request.body.accountId)
+        const accountExists = await Account.findOneBy({ id: Number(request.body.accountId) })
 
         if (!accountExists) return response.status(204).json('Conta não encontrada')
         try {
@@ -121,7 +121,7 @@ class AccountController {
 
             response.sendStatus(200)
         } catch (error) {
-            response.status(500).json(error.message)
+            response.status(500).json(error instanceof Error ? error.message : String(error))
         }
     }
 }

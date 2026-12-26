@@ -4,9 +4,9 @@
 
 - ### **Pré-requisitos**
 
-  - É **necessário** possuir o **[Node.js](https://nodejs.org/en/)** instalado no computador
+  - É **necessário** possuir o **[Node.js](https://nodejs.org/en/)** instalado no computador (20.19+, 22.13+ ou 24.11+)
   - É **necessário** possuir o **[Git](https://git-scm.com/)** instalado e configurado no computador
-  - Também, é **preciso** ter um gerenciador de pacotes seja o **[NPM](https://www.npmjs.com/)** ou **[Yarn](https://yarnpkg.com/)**.
+  - Use o **[NPM](https://www.npmjs.com/)** e o lockfile package-lock.json para instalações reproduzíveis.
 
  > Rotas
 
@@ -32,7 +32,7 @@ GET /api/v1/transaction/history/:accountId
 ```sh
     Renomear .env.exemple para .env e adicionar configurações de banco de amboente
 
-    TYPEORM_CONNECTION=  ## Driver DB "mysql"|"postgres"|"sqlite"|"oracle"
+    TYPEORM_CONNECTION=  ## Driver DB "mysql"|"mariadb"
     TYPEORM_HOST= ## host Database | exemplo 127.0.0.1
     TYPEORM_USERNAME= ## Nome do usuário do banco
     TYPEORM_PASSWORD= ## Senha do banco de dados
@@ -46,9 +46,6 @@ GET /api/v1/transaction/history/:accountId
     ## As demais configurações são padrões do projeto
     TYPEORM_SYNCHRONIZE=false
     TYPEORM_LOGGING=false
-    TYPEORM_ENTITIES="src/app/models/*.ts"
-    TYPEORM_MIGRATIONS="src/database/migrations/*.ts"
-    TYPEORM_MIGRATIONS_DIR="src/database/migrations"
 
 
 ```
@@ -57,12 +54,12 @@ GET /api/v1/transaction/history/:accountId
 
 ```sh
     # Instalando as dependências do projeto.
-    $ yarn # ou npm install
+    $ npm ci
     # Configurando o banco de dados e criando as tabelas.
-    $ yarn typeorm migration:run
+    $ npm run typeorm -- migration:run -d src/database/data-source.ts
 
     # Inicie a API
-    $ yarn dev # ou npm run dev
+    $ npm run dev
 ```
 
 4. Executando no postman:
@@ -76,7 +73,9 @@ GET /api/v1/transaction/history/:accountId
 
 ```sh
     # Executando todos os testes.
-    $ yarn  test
+    $ npm test
+    # Testes sem banco de dados
+    $ npm run test:unit
 ```
 
 
